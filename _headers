@@ -1,0 +1,9 @@
+# Cabeceras del sitio en Cloudflare (Workers Static Assets).
+
+# La copia de prueba en workers.dev NO se indexa: el sitio real es el
+# dominio. La regla es por URL absoluta, así que el dominio propio no la lleva.
+https://invoicesmate-web.saul-hussep.workers.dev/*
+  X-Robots-Tag: noindex
+
+/*
+  X-Content-Type-Options: nosniff

@@ -1,0 +1,27 @@
+// El sitio en Cloudflare (Workers Static Assets): solo archivos estáticos, sin
+// código de Worker. Se sirven gratis e ilimitados y no cuentan contra el
+// límite del plan gratis. Misma receta que syatortillerias.com.mx (ver
+// SYA-PaginaWeb/cloudflare-sitio/README.md).
+//
+// Qué se sube: la raíz del repo, menos lo que lista .assetsignore (.git,
+// README, CNAME, esta config). No hay build.
+// A mano: npx wrangler deploy
+{
+  "name": "invoicesmate-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    // /privacy.html redirige a /privacy y /i sirve i/index.html en /i/.
+    // Los links en vivo de factura (https://syainvoices.com/i/#<token>)
+    // siguen funcionando igual: el token va en el hash y nunca llega al servidor.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  // La copia de prueba: https://invoicesmate-web.saul-hussep.workers.dev
+  // (_headers le pone noindex). Las vistas previas por versión van apagadas
+  // para que no haya otra copia del sitio sin esa cabecera.
+  "workers_dev": true,
+  "preview_urls": false
+  // El dominio de producción (syainvoices.com como Custom Domain) se agrega
+  // cuando la zona ya esté activa en Cloudflare.
+}
