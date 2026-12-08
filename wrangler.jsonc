@@ -21,7 +21,9 @@
   // (_headers le pone noindex). Las vistas previas por versión van apagadas
   // para que no haya otra copia del sitio sin esa cabecera.
   "workers_dev": true,
-  "preview_urls": false
-  // El dominio de producción (syainvoices.com como Custom Domain) se agrega
-  // cuando la zona ya esté activa en Cloudflare.
+  "preview_urls": false,
+  // Dominio de producción. Cloudflare gestiona el DNS y el certificado.
+  // www (CNAME con proxy) redirige aquí con una Redirect Rule 301 que
+  // conserva ruta y query string.
+  "routes": [{ "pattern": "syainvoices.com", "custom_domain": true }]
 }
